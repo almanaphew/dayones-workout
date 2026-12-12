@@ -1,0 +1,53 @@
+/* ---------- Popup intro (Newbie Challenge) ---------- */
+/* Animasi buka & tutup untuk <dialog id="intro">.
+   Browser yang belum mendukung @starting-style tetap bisa pakai popup,
+   hanya saja tanpa animasi. */
+
+#intro {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+#intro[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  #intro[open] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+/* Latar gelap di belakang popup */
+#intro::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+#intro[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  #intro[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Hormati pengguna yang mematikan animasi di sistemnya */
+@media (prefers-reduced-motion: reduce) {
+  #intro,
+  #intro::backdrop {
+    transition: none;
+  }
+}
